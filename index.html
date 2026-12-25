@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Feliz Navidad</title>
+<meta name="claude:search" content="Tarjeta de Navidad interactiva. Se toca para abrirla y aparecen un mensaje y nieve cayendo sobre un fondo verde oscuro.">
+<link href="https://fonts.googleapis.com/css2?family=Gloock&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;box-sizing:border-box;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
+*{box-sizing:inherit}
+body{margin:0;min-height:95vh;display:grid;place-items:center;padding:20px;background:#0f2e26;font:20px/1.7 Gloock,serif}
+button{font:inherit;cursor:pointer}
+.t{width:min(100%,340px);min-height:460px;border-radius:14px;padding:30px 24px;text-align:center;display:flex;flex-direction:column;justify-content:center;border:3px solid #d9b15f}
+#portada{background:#8f1f2d;color:#fbf1dc}
+#dentro{background:#fbf1dc;color:#2c1b18;animation:abre .9s ease}
+[hidden]{display:none!important}
+@keyframes abre{from{transform:perspective(900px) rotateY(-90deg);transform-origin:left}}
+.copo{position:fixed;top:-5vh;color:#fff;pointer-events:none;animation:cae 8s linear forwards}
+@keyframes cae{to{transform:translateY(110vh)}}
+</style>
+</head>
+<body>
+<button class="t" id="portada"><span style="font-size:90px">🎄</span><span style="font-size:2rem">Feliz Navidad</span><span style="font-size:1rem">Toca para abrir</span></button>
+<div class="t" id="dentro" hidden>
+<p>Feliz Navidad. Deseo que hoy la pases muy bonito, con la gente que quieres, que comas rico y te rías mucho.</p>
+<p>Te mando un abrazo muy grande y todo mi cariño.</p>
+<p style="font-size:1.7rem;margin:0">Te quiero ♥</p>
+<p style="text-align:right">Jesús</p>
+</div>
+<script>
+const $=i=>document.getElementById(i);
+$('portada').onclick=()=>{$('portada').hidden=true;$('dentro').hidden=false;
+ if(!matchMedia('(prefers-reduced-motion:reduce)').matches)setInterval(()=>{const p=document.createElement('span');p.className='copo';p.textContent='❄';p.style.left=Math.random()*95+'vw';document.body.appendChild(p);setTimeout(()=>p.remove(),8000);},400);};
+</script>
+</body>
+</html>
